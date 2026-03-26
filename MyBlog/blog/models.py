@@ -1,0 +1,52 @@
+from django.db import models
+from django.shortcuts import render
+from django.urls import reverse
+
+
+# Create your models here.
+class Post(models.Model):
+    class Status(models.IntegerChoices):
+        PUBLISHED = 1, 'Опубликовано'
+        DRAFT = 0, "Черновик"
+
+    title = models.CharField(max_length=100, blank=False, verbose_name='Заголовок')
+    slug = models.SlugField(max_length=100, unique=True, db_index=True)
+    content = models.TextField(blank=True)
+    category = models.ForeignKey('Category', on_delete=models.PROTECT, related_name='category')
+    tag_post = models.ManyToManyField('Tag', related_name='tag_post')
+    time_create = models.DateTimeField(auto_now_add=True)
+    time_update = models.DateTimeField(auto_now=True)
+    is_published = models.BooleanField(choices=tuple(map(lambda x: (bool(x[0]), x[1]), Status.choices)), default=Status.DRAFT, verbose_name='Статус')
+
+    class Meta:
+        verbose_name = 'Пост'
+        verbose_name_plural = 'Посты'
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse('post', kwargs={'slug' : self.slug})
+
+class Category(models.Model):
+    name = models.CharField(max_length=100)
+    slug = models.SlugField()
+
+    class Meta:
+        verbose_name = 'Категорию'
+        verbose_name_plural = 'Категории'
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse('category', kwargs={'slug': self.slug})
+
+class Tag(models.Model):
+    name = models.CharField(max_length=30, blank=False)
+    slug = models.SlugField(blank=False)
+
+class Comment(models.Model):
+    name = models.ForeignKey('User', on_delete=models.PROTECT, related_name='comment')
+    content = models.TextField()
+    grade = models.IntegerChoices()
