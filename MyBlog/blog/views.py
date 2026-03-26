@@ -24,6 +24,9 @@ class ShowPost(DetailView):
     context_object_name = 'post'
     slug_url_kwarg = 'slug'
 
+    def get_queryset(self):
+        return Post.objects.filter(category__slug=self.kwargs['category_slug'])
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = self.object.title
