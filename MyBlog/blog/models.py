@@ -47,6 +47,13 @@ class Tag(models.Model):
     slug = models.SlugField(blank=False)
 
 class Comment(models.Model):
-    name = models.ForeignKey('User', on_delete=models.PROTECT, related_name='comment')
+    class Grade(models.IntegerChoices):
+        ONE = 1, '1'
+        TWO = 2, '2'
+        THREE = 3, '3'
+        FOUR = 4, '4'
+        FIVE = 5, '5'
+
+    name = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='comment')
     content = models.TextField()
     grade = models.IntegerChoices()
