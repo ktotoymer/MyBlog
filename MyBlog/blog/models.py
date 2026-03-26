@@ -56,4 +56,5 @@ class Comment(models.Model):
 
     name = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='comment')
     content = models.TextField()
-    grade = models.IntegerChoices()
+    grade = models.IntegerField(choices=Grade.choices, default=Grade.FIVE)
+    post = models.ForeignKey('post', on_delete=models.CASCADE, related_name='comment')
