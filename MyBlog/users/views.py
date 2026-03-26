@@ -27,3 +27,4 @@ class RegisterUser(CreateView):
 
 class LogoutUser(LogoutView):
     template_name = 'blog/index.html'
+    next_page = reverse_lazy('homepage')
