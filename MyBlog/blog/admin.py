@@ -18,3 +18,11 @@ class CategoryAdmin(admin.ModelAdmin):
     list_display_links = ['name']
     ordering = ['name']
     list_per_page = 5
+
+@admin.register(Tag)
+class TagAdmin(admin.ModelAdmin):
+    list_display = ['name']
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ['name', 'content', 'grade']
