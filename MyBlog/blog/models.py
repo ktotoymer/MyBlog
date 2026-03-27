@@ -1,6 +1,11 @@
+from random import choices
+
 from django.db import models
 from django.shortcuts import render
+from django.template.defaultfilters import default
 from django.urls import reverse
+
+from django.conf import settings
 
 
 # Create your models here.
@@ -46,6 +51,10 @@ class Tag(models.Model):
     name = models.CharField(max_length=30, blank=False)
     slug = models.SlugField(blank=False)
 
+    class Meta:
+        verbose_name = 'Тэг'
+        verbose_name_plural = 'Тэги'
+
 class Comment(models.Model):
     class Grade(models.IntegerChoices):
         ONE = 1, '1'
@@ -58,3 +67,7 @@ class Comment(models.Model):
     content = models.TextField()
     grade = models.IntegerField(choices=Grade.choices, default=Grade.FIVE)
     post = models.ForeignKey('post', on_delete=models.CASCADE, related_name='comment')
+
+    class Meta:
+        verbose_name = 'Комментарий'
+        verbose_name_plural = 'Комментарии'

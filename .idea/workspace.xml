@@ -1,18 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="d0bc4fad-b3b5-45cc-89d7-01ff703b645f" name="Changes" comment="" />
+    <list default="true" id="d0bc4fad-b3b5-45cc-89d7-01ff703b645f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/MyBlog/blog/migrations/0004_comment.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/authentication.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_change_done.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_change_form.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_reset_complete.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_reset_confirm.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_reset_done.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_reset_email.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/password_reset_form.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/profile.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/register_done.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/MyBlog/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/MyBlog/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/MyBlog/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/MyBlog/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/blog/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/blog/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/blog/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/blog/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/blog/templates/blog/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/blog/templates/blog/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/blog/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/blog/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/static/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/users/form.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/users/form.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/users/templates/users/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/users/templates/users/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/users/templates/users/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/users/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/users/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MyBlog/users/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/MyBlog/users/views.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="3Al59dTqdjzeTYAeh50ixDmWwjE" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -21,10 +59,38 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Python.My Blog.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master"
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="My Blog" type="PythonConfigurationType" factoryName="Python">
+      <module name="My Blog" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.12 (My Blog)" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/MyBlog/manage.py" />
+      <option name="PARAMETERS" value="runserver" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -41,6 +107,155 @@
       <option name="presentableId" value="Default" />
       <updated>1773154165396</updated>
     </task>
+    <task id="LOCAL-00001" summary="fix: correct Comment model foreign keys&#10;&#10;- Replace 'User' with settings.AUTH_USER_MODEL for proper user relation&#10;- Add Grade choices using IntegerChoices&#10;- Fix post foreign key reference&#10;- Update related_name to plural form">
+      <option name="closed" value="true" />
+      <created>1774544544930</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774544544930</updated>
+    </task>
+    <task id="LOCAL-00002" summary="fix: correct Comment model foreign keys&#10;&#10;- Replace 'User' with settings.AUTH_USER_MODEL for proper user relation&#10;- Add Grade choices using IntegerChoices&#10;- Fix post foreign key reference&#10;- Update related_name to plural form">
+      <option name="closed" value="true" />
+      <created>1774544561113</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774544561113</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Add LogoutUser class extending Django's LogoutView&#10;&#10;Changes:&#10;- Implement LogoutUser with template 'blog/index.html'&#10;- Set next_page using reverse_lazy('homepage')&#10;- Improve logout redirect handling">
+      <option name="closed" value="true" />
+      <created>1774544971039</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1774544971039</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Добавлена фильтрация по слагу">
+      <option name="closed" value="true" />
+      <created>1774549396709</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1774549396710</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Добавлены стандартные пути для перехода после логина после выхода и при заходе на страницу которая доступна только авторизированным пользователям&#10;Добавлена настройка для авторизации через E-mail">
+      <option name="closed" value="true" />
+      <created>1774603848493</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1774603848493</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Добавлен путь к профилю пользователя">
+      <option name="closed" value="true" />
+      <created>1774607719108</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1774607719108</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Представление для страницы профиля пользователя">
+      <option name="closed" value="true" />
+      <created>1774607759265</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1774607759265</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Форма профиля пользователя">
+      <option name="closed" value="true" />
+      <created>1774608234265</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1774608234265</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Представления для смены пароля и успешной смены пароля">
+      <option name="closed" value="true" />
+      <created>1774609023754</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1774609023754</updated>
+    </task>
+    <task id="LOCAL-00010" summary="E-mail backend для восстановления пароля через электронную почту">
+      <option name="closed" value="true" />
+      <created>1774609217489</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1774609217489</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Добавлена кнопка для восстановления пароля">
+      <option name="closed" value="true" />
+      <created>1774610630907</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1774610630907</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Пути для восстановления пароля">
+      <option name="closed" value="true" />
+      <created>1774618690352</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1774618690352</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Добавлено имя приложения">
+      <option name="closed" value="true" />
+      <created>1774618707987</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1774618707987</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Форма для изменения пароля">
+      <option name="closed" value="true" />
+      <created>1774618740607</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1774618740607</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Регистрация тегов и комментариев в админ панели">
+      <option name="closed" value="true" />
+      <created>1774620858335</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1774620858336</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="fix: correct Comment model foreign keys&#10;&#10;- Replace 'User' with settings.AUTH_USER_MODEL for proper user relation&#10;- Add Grade choices using IntegerChoices&#10;- Fix post foreign key reference&#10;- Update related_name to plural form" />
+    <MESSAGE value="Add LogoutUser class extending Django's LogoutView&#10;&#10;Changes:&#10;- Implement LogoutUser with template 'blog/index.html'&#10;- Set next_page using reverse_lazy('homepage')&#10;- Improve logout redirect handling" />
+    <MESSAGE value="Добавлена фильтрация по слагу" />
+    <MESSAGE value="Добавлены стандартные пути для перехода после логина после выхода и при заходе на страницу которая доступна только авторизированным пользователям&#10;Добавлена настройка для авторизации через E-mail" />
+    <MESSAGE value="Добавлен путь к профилю пользователя" />
+    <MESSAGE value="Представление для страницы профиля пользователя" />
+    <MESSAGE value="Форма профиля пользователя" />
+    <MESSAGE value="Представления для смены пароля и успешной смены пароля" />
+    <MESSAGE value="E-mail backend для восстановления пароля через электронную почту" />
+    <MESSAGE value="Добавлена кнопка для восстановления пароля" />
+    <MESSAGE value="Пути для восстановления пароля" />
+    <MESSAGE value="Добавлено имя приложения" />
+    <MESSAGE value="Форма для изменения пароля" />
+    <MESSAGE value="Регистрация тегов и комментариев в админ панели" />
+    <option name="LAST_COMMIT_MESSAGE" value="Регистрация тегов и комментариев в админ панели" />
   </component>
 </project>

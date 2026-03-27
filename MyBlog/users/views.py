@@ -1,7 +1,12 @@
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
-from django.contrib.auth.views import LoginView, LogoutView
-from django.views.generic import CreateView
+from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView
+
+from .form import UserRegisterForm, ProfileUserForm, UserPasswordChangeForm
 
 
 # Create your views here.
@@ -16,9 +21,9 @@ class LoginUser(LoginView):
 
 class RegisterUser(CreateView):
     model = User
-    form_class = UserCreationForm
+    form_class = UserRegisterForm
     template_name = 'users/register.html'
-    success_url = 'blog:homepage'
+    success_url = 'homepage'
     extra_context = {
         'title': 'Регистрация',
     }
@@ -34,14 +39,14 @@ class ProfileUser(LoginRequiredMixin, UpdateView):
     def get_success_url(self):
         return reverse_lazy('users:profile')
 
+    def get_object(self, queryset=None):
+        return self.request.user
 
-class UserPasswordChangeView(PasswordChangeView):
+
+class UserPasswordChange(PasswordChangeView):
     form_class = UserPasswordChangeForm
-    template_name = 'users/password_change.html'
+    template_name = 'users/password_change_form.html'
     success_url = reverse_lazy('users:password_change_done')
     extra_context = {
         'title': 'Изменение пароля'
     }
-
-class UserPasswordChangeDoneView(PasswordChangeDoneView):
-    template_name = 'users/password_change_done.html'

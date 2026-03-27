@@ -4,7 +4,7 @@
 
 {% for post in posts %}
     <div class="post">
-        <h2>{{ post.title }}</h2>
+        <h2><a href="{% url 'post' post.slug %}">{{ post.title }}</a></h2>
 
         <!-- Категория -->
         {% if post.category %}

@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user, get_user_model
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
 
 
 class UserRegisterForm(UserCreationForm):
@@ -13,8 +13,8 @@ class UserRegisterForm(UserCreationForm):
         fields = ['username', 'email', 'first_name', 'last_name', 'password1', 'password2']
         labels = {
             'email': 'E-mail',
-            'first_name': '',
-            'last_name': '',
+            'first_name': 'Имя',
+            'last_name': 'Фамилия',
         }
         widget = {
 
