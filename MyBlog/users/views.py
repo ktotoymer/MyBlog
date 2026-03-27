@@ -35,6 +35,13 @@ class ProfileUser(LoginRequiredMixin, UpdateView):
         return reverse_lazy('users:profile')
 
 
-class LogoutUser(LogoutView):
-    template_name = 'blog/index.html'
-    next_page = reverse_lazy('homepage')
+class UserPasswordChangeView(PasswordChangeView):
+    form_class = UserPasswordChangeForm
+    template_name = 'users/password_change.html'
+    success_url = reverse_lazy('users:password_change_done')
+    extra_context = {
+        'title': 'Изменение пароля'
+    }
+
+class UserPasswordChangeDoneView(PasswordChangeDoneView):
+    template_name = 'users/password_change_done.html'
