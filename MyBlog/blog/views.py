@@ -11,6 +11,10 @@ class Homepage(ListView):
     context_object_name = 'posts'
     paginate_by = 3
 
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.filter_obj = None
+
     def get_context_data(self, *, object_list=None, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Мой блог'
@@ -18,7 +22,21 @@ class Homepage(ListView):
         return context
 
     def get_queryset(self):
-        return Post.objects.filter(is_published=True).select_related('category')
+        queryset = Post.objects.filter(is_published=True).select_related('category')
+        slug = self.kwargs.get('slug')
+        filter_type = self.kwargs.get('filter_type')
+        if filter_type == 'category':
+            self.filter_obj = get_object_or_404(Category, slug=slug)
+            queryset = queryset.filter(category=self.filter_obj)
+
+        elif filter_type == 'tag':
+            self.filter_obj = get_object_or_404(Tag, slug=slug)
+            queryset = queryset.filter(tag_post=self.filter_obj)
+
+        else:
+            self.filter_obj = None  # главная страница
+
+        return queryset.order_by('-time_create')
 
 class ShowPost(DetailView):
     model = Post
@@ -27,19 +45,9 @@ class ShowPost(DetailView):
     slug_url_kwarg = 'slug'
 
     def get_queryset(self):
-        return Post.objects.filter(category__slug=self.kwargs['category_slug'], tag__slug=self.kwargs['tag_slug'])
+        return Post.objects.filter(slug=self.kwargs['slug'])
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = self.object.title
         return context
-
-def posts_by_category(request, slug):
-    category = get_object_or_404(Category, slug=slug)
-    posts = Post.objects.filter(category=category).order_by('-time_create')
-    return render(request, 'blog/index.html', {'posts': posts, 'category': category})
-
-def posts_by_tag(request, slug):
-    tag = get_object_or_404(Tag, slug=slug)
-    posts = Post.objects.filter(tags=tag).order_by('-time_create')
-    return render(request, 'blog/index.html', {'posts': posts, 'tag': tag})

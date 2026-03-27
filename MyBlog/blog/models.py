@@ -16,11 +16,11 @@ class Post(models.Model):
 
     title = models.CharField(max_length=100, blank=False, verbose_name='Заголовок')
     slug = models.SlugField(max_length=100, unique=True, db_index=True)
-    content = models.TextField(blank=True)
-    category = models.ForeignKey('Category', on_delete=models.PROTECT, related_name='category')
-    tag_post = models.ManyToManyField('Tag', related_name='tag_post')
-    time_create = models.DateTimeField(auto_now_add=True)
-    time_update = models.DateTimeField(auto_now=True)
+    content = models.TextField(blank=True, verbose_name='Содержание')
+    category = models.ForeignKey('Category', on_delete=models.PROTECT, related_name='category', verbose_name='Категория')
+    tag_post = models.ManyToManyField('Tag', related_name='tag_post', verbose_name='Теги')
+    time_create = models.DateTimeField(auto_now_add=True, verbose_name='Время создания')
+    time_update = models.DateTimeField(auto_now=True, verbose_name='Время обновления')
     is_published = models.BooleanField(choices=tuple(map(lambda x: (bool(x[0]), x[1]), Status.choices)), default=Status.DRAFT, verbose_name='Статус')
 
     class Meta:
@@ -55,6 +55,9 @@ class Tag(models.Model):
         verbose_name = 'Тэг'
         verbose_name_plural = 'Тэги'
 
+    def __str__(self):
+        return self.name
+
 class Comment(models.Model):
     class Grade(models.IntegerChoices):
         ONE = 1, '1'
@@ -71,3 +74,6 @@ class Comment(models.Model):
     class Meta:
         verbose_name = 'Комментарий'
         verbose_name_plural = 'Комментарии'
+
+    def __str__(self):
+        return self.name
