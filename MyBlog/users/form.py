@@ -36,3 +36,8 @@ class ProfileUserForm(forms.ModelForm):
             'first_name': forms.TextInput(attrs={'class': 'form-input'}),
             'last_name': forms.TextInput(attrs={'class': 'form-input'}),
         }
+
+class UserPasswordChangeForm(PasswordChangeForm):
+    old_password = forms.CharField(label='', widget=forms.PasswordInput())
+    new_password1 = forms.CharField(label='', widget=forms.PasswordInput())
+    new_password2 = forms.CharField(label='', widget=forms.PasswordInput())
