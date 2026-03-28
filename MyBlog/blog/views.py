@@ -1,7 +1,11 @@
-from django.shortcuts import render, get_object_or_404
-from django.views.generic import TemplateView, ListView, DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.checks import messages
+from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse_lazy
+from django.views.generic import TemplateView, ListView, DetailView, CreateView
 
-from .models import Post, Category, Tag
+from .form import ReviewForm
+from .models import Post, Category, Tag, Review
 
 
 # Create your views here.
