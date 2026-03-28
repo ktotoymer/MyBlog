@@ -6,12 +6,12 @@ from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView,
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView
 
-from .form import UserRegisterForm, ProfileUserForm, UserPasswordChangeForm
+from .form import UserRegisterForm, ProfileUserForm, UserPasswordChangeForm, UserLoginForm
 
 
 # Create your views here.
 class LoginUser(LoginView):
-    form_class = AuthenticationForm
+    form_class = UserLoginForm
     template_name = 'users/login.html'
     success_url = 'blog:homepage'
     extra_context = {
