@@ -1,12 +1,22 @@
 from django import forms
 from django.contrib.auth import get_user, get_user_model
-from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm
+from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm, AuthenticationForm
 
+class UserLoginForm(AuthenticationForm):
+    username = forms.CharField(
+        label='Имя пользователя',
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите имя пользователя'})
+    )
+
+    password = forms.CharField(
+        label='Пароль',
+        widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Введите пароль'})
+    )
 
 class UserRegisterForm(UserCreationForm):
-    username = forms.CharField(max_length=30, label='Имя пользователя')
-    password1 = forms.CharField(max_length=50, label='Пароль', widget=forms.PasswordInput())
-    password2 = forms.CharField(max_length=50, label='Повтор пароля', widget=forms.PasswordInput())
+    username = forms.CharField(max_length=30, label='Имя пользователя', widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите имя пользователя'}))
+    password1 = forms.CharField(max_length=50, label='Пароль', widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Введите пароль'}))
+    password2 = forms.CharField(max_length=50, label='Повтор пароля', widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Повторите пароль'}))
 
     class Meta:
         model = get_user_model()
@@ -16,8 +26,10 @@ class UserRegisterForm(UserCreationForm):
             'first_name': 'Имя',
             'last_name': 'Фамилия',
         }
-        widget = {
-
+        widgets = {
+            'email': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите E-mail'}),
+            'first_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите имя'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите фамилию'}),
         }
 
 
