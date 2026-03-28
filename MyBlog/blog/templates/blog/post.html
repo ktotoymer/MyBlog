@@ -2,7 +2,34 @@
 
 {% block content %}
 
-  <h2>{{ post.title }}</h2>
-  <p>{{ post.content }}</p>
+<div class="post">
+  <div class="post-content">
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+  </div>
+</div>
+
+<div class="post-review">
+  <h3>Отзывы</h3>
+  <div class="reviews-grid">
+    {% for review in reviews %}
+      <div class="review">
+        <div class="review-header">
+          <h4>{{ review.title }}</h4>
+          <div class="review-grade">
+            <span class="grade-number">Оценка: {{ review.grade }}/5</span>
+          </div>
+        </div>
+        <p>{{ review.content }}</p>
+        <div class="review-meta">
+          <small>Автор: {{ review.name.username }}</small>
+          <small>Дата: {{ review.time_create|date:"d.m.Y H:i" }}</small>
+        </div>
+      </div>
+    {% empty %}
+      <p>Отзывов пока нет</p>
+    {% endfor %}
+  </div>
+</div>
 
 {% endblock %}
