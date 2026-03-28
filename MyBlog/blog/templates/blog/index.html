@@ -26,6 +26,7 @@
 
         <p>{{ post.content|truncatewords:50 }}</p>
         <small>Опубликовано: {{ post.time_create|date:"d.m.Y" }}</small>
+        <a href="{% url 'review' slug=post.slug %}">Написать комментарий</a>
     </div>
 {% endfor %}
 
