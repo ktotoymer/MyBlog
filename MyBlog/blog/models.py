@@ -58,7 +58,7 @@ class Tag(models.Model):
     def __str__(self):
         return self.name
 
-class Comment(models.Model):
+class Review(models.Model):
     class Grade(models.IntegerChoices):
         ONE = 1, '1'
         TWO = 2, '2'
@@ -66,14 +66,16 @@ class Comment(models.Model):
         FOUR = 4, '4'
         FIVE = 5, '5'
 
-    name = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='comment')
+    name = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='review')
+    title = models.CharField(max_length=30, blank=False, verbose_name='Заголовок', default='Без заголовка')
     content = models.TextField()
     grade = models.IntegerField(choices=Grade.choices, default=Grade.FIVE)
-    post = models.ForeignKey('post', on_delete=models.CASCADE, related_name='comment')
+    post = models.ForeignKey('Post', on_delete=models.CASCADE, related_name='review')
+    time_create = models.DateTimeField(auto_now_add=True, verbose_name='Время создания')
 
     class Meta:
         verbose_name = 'Комментарий'
         verbose_name_plural = 'Комментарии'
 
     def __str__(self):
-        return self.name
+        return self.title
