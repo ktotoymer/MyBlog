@@ -52,3 +52,27 @@ class ShowPost(DetailView):
         context['title'] = self.object.title
         context['reviews'] = self.object.review.all()
         return context
+
+
+class PostReview(LoginRequiredMixin, CreateView):
+    model = Review
+    form_class = ReviewForm
+    template_name = 'blog/review.html'
+    success_url = reverse_lazy('homepage')
+
+    def get_post(self):
+        return get_object_or_404(Post, slug=self.kwargs['slug'])
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Написать комментарий'
+        context['post'] = self.get_post()
+        return context
+
+    def form_valid(self, form):
+        review = form.save(commit=False)
+
+        review.post = self.get_post()
+        review.name = self.request.user
+
+        return super().form_valid(form)
