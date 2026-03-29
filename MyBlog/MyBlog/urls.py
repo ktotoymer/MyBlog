@@ -25,6 +25,7 @@ urlpatterns = [
     path('', include('blog.urls')),
     path('users/', include('users.urls', namespace="users")),
     path("social-auth/", include('social_django.urls', namespace="social")),
+    path('captcha/', include('captcha.urls')),
 ]
 
 

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'blog',
     'users',
     'social_django',
+    'captcha',
 ]
 
 MIDDLEWARE = [

@@ -1,3 +1,4 @@
+from captcha.fields import CaptchaField
 from django import forms
 from django.contrib.auth import get_user, get_user_model
 from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm, AuthenticationForm
@@ -13,10 +14,13 @@ class UserLoginForm(AuthenticationForm):
         widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Введите пароль'})
     )
 
+    captcha = CaptchaField()
+
 class UserRegisterForm(UserCreationForm):
     username = forms.CharField(max_length=30, label='Имя пользователя', widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Введите имя пользователя'}))
     password1 = forms.CharField(max_length=50, label='Пароль', widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Введите пароль'}))
     password2 = forms.CharField(max_length=50, label='Повтор пароля', widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Повторите пароль'}))
+    captcha = CaptchaField()
 
     class Meta:
         model = get_user_model()
